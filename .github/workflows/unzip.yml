@@ -1,0 +1,27 @@
+name: Extract Project
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract ZIP
+        run: |
+          mkdir -p /tmp/arshifi
+          unzip -o arshifi-smart.zip -d /tmp/arshifi
+          ROOT=$(dirname "$(find /tmp/arshifi -name package.json -not -path '*/node_modules/*' -print -quit)")
+          test -f "$ROOT/package.json"
+          test -d "$ROOT/src"
+          cp -a "$ROOT"/. .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git diff --cached --quiet || git commit -m "Extract complete project"
+          git push
