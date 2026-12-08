@@ -1,0 +1,40 @@
+{
+  "name": "arshifi-smart",
+  "private": true,
+  "version": "1.0.0",
+  "description": "أرشيفي الذكي — تطبيق أرشفة إلكترونية ذكي ومجاني يعمل محلياً على الجهاز",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "copy-vendor": "node scripts/copy-vendor.mjs",
+    "dev": "npm run copy-vendor && vite",
+    "build": "npm run copy-vendor && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "cap:sync": "npm run build && npx cap sync"
+  },
+  "dependencies": {
+    "@fontsource/alexandria": "^5.0.0",
+    "@fontsource/almarai": "^5.0.0",
+    "@fontsource/cairo": "^5.0.0",
+    "@fontsource/ibm-plex-sans-arabic": "^5.0.0",
+    "@fontsource/noto-sans-arabic": "^5.0.0",
+    "@fontsource/readex-pro": "^5.0.0",
+    "@fontsource/tajawal": "^5.0.0",
+    "jszip": "^3.10.1",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.2.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-icons": "^5.5.0",
+    "tesseract.js": "^5.1.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.0",
+    "vite": "^6.0.0"
+  }
+}

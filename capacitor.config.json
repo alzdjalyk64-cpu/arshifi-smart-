@@ -1,0 +1,8 @@
+{
+  "appId": "om.abunaif.arshifi",
+  "appName": "أرشيفي الذكي",
+  "webDir": "dist",
+  "backgroundColor": "#0a1022",
+  "ios": { "contentInset": "always" },
+  "android": { "allowMixedContent": false }
+}
