@@ -1,0 +1,8 @@
+node_modules/
+dist/
+public/vendor/tesseract/
+public/vendor/tesseract-core/
+public/vendor/pdfjs/
+.DS_Store
+*.log
+test-build/
